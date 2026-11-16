@@ -77,24 +77,31 @@ export default function Internship() {
   const [selectedCertModal, setSelectedCertModal] = useState(null);
 
   return (
-    <section id="internship" className="scroll-mt-24 py-16 px-4 max-w-5xl mx-auto w-full min-w-0 overflow-hidden">
-      <motion.h2
-        className="text-4xl md:text-5xl font-bold mb-4 text-center text-gray-900"
+    <section id="internship" className="scroll-mt-24 py-16 sm:py-20 px-4 max-w-5xl mx-auto w-full min-w-0 overflow-hidden">
+      <motion.div
+        className="text-center mb-12"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        Internship Experience
-      </motion.h2>
-
-      <motion.p
-        className="text-gray-600 text-center mb-12 max-w-2xl mx-auto text-base"
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-      >
-        Verified engineering experience in Artificial Intelligence, Computer Vision, and Python with official certification.
-      </motion.p>
+        <span className="text-sm font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full inline-block mb-3 border border-blue-200">
+          Work & Training
+        </span>
+        <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight">
+          Internship Experience
+        </h2>
+        <motion.div
+          className="h-1 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full mx-auto mt-3 mb-4"
+          initial={{ width: 0 }}
+          whileInView={{ width: "80px" }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        />
+        <p className="text-gray-600 text-center max-w-2xl mx-auto text-base md:text-lg">
+          Verified engineering experience in Artificial Intelligence, Computer Vision, and Python with official certification.
+        </p>
+      </motion.div>
 
       <div className="space-y-8">
         {internships.map((intern, index) => (
@@ -105,6 +112,7 @@ export default function Internship() {
             onHoverEnd={() => setHoveredIndex(null)}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.2 }}
           >
             <motion.div

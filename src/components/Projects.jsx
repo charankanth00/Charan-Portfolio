@@ -33,24 +33,31 @@ export default function Projects() {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   return (
-    <section id="projects" className="scroll-mt-24 py-16 px-4 max-w-6xl mx-auto w-full min-w-0 overflow-hidden">
-      <motion.h2
-        className="text-4xl md:text-5xl font-bold mb-4 text-center text-gray-900"
+    <section id="projects" className="scroll-mt-24 py-16 sm:py-20 px-4 max-w-6xl mx-auto w-full min-w-0 overflow-hidden">
+      <motion.div
+        className="text-center mb-12"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        Featured Projects
-      </motion.h2>
-
-      <motion.p
-        className="text-gray-600 text-center mb-12 max-w-2xl mx-auto text-base"
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-      >
-        A selection of real-world applications engineered with modern web frameworks, AI models, and scalable architectures.
-      </motion.p>
+        <span className="text-sm font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full inline-block mb-3 border border-blue-200">
+          Featured Works
+        </span>
+        <h2 className="text-4xl md:text-5xl font-black mb-2 text-center text-gray-900 tracking-tight gradient-text-animate">
+          Featured Projects
+        </h2>
+        <motion.div
+          className="h-1 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full mx-auto mt-3 mb-4"
+          initial={{ width: 0 }}
+          whileInView={{ width: "80px" }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        />
+        <p className="text-gray-600 text-center max-w-2xl mx-auto text-base md:text-lg">
+          A selection of real-world applications engineered with modern web frameworks, AI models, and scalable architectures.
+        </p>
+      </motion.div>
 
       {/* Balanced 2-column grid layout for the two projects */}
       <div className="grid gap-8 grid-cols-1 md:grid-cols-2 max-w-5xl mx-auto items-stretch w-full min-w-0">
@@ -62,6 +69,7 @@ export default function Projects() {
             onHoverEnd={() => setHoveredIndex(null)}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.15 }}
           >
             <motion.div
@@ -73,6 +81,13 @@ export default function Projects() {
                 boxShadow: "0 25px 50px -12px rgba(59, 130, 246, 0.2)",
               }}
             >
+              {/* Animated border glow on hover */}
+              <motion.div
+                className="absolute inset-0 rounded-2xl pointer-events-none"
+                style={{ boxShadow: "inset 0 0 0 1.5px rgba(99,102,241,0.4)" }}
+                animate={{ opacity: hoveredIndex === index ? 1 : 0 }}
+                transition={{ duration: 0.3 }}
+              />
               {/* Subtle accent hover overlay */}
               <motion.div
                 className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-indigo-600/5 opacity-0 pointer-events-none"

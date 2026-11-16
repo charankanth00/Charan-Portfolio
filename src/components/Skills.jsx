@@ -77,12 +77,12 @@ export const SKILLS_LIST = [
   },
   {
     name: "AI-Native Developer",
-    level: "Proficient",
-    tier: 2,
+    level: "In Progress",
+    tier: 1,
     category: "AI & Modern Engineering",
     icon: "🤖",
-    highlight: "Completed Specialization",
-    statusBadge: "Completed • Active Practitioner",
+    highlight: "Currently Learning",
+    statusBadge: "Currently Learning • Active Upskilling",
     description: "LLM-assisted workflows, prompt engineering, agentic tools, and AI-accelerated delivery.",
   },
 ];
@@ -93,6 +93,12 @@ const LEVEL_CONFIG = {
     meterColor: "bg-amber-500",
     label: "Foundational",
     description: "Solid conceptual base & syntax knowledge",
+  },
+  "In Progress": {
+    badgeClass: "bg-amber-100 text-amber-800 border-amber-300",
+    meterColor: "bg-amber-500",
+    label: "In Progress",
+    description: "Currently learning & active hands-on exploration",
   },
   Proficient: {
     badgeClass: "bg-blue-100 text-blue-800 border-blue-300",
@@ -134,7 +140,14 @@ export default function Skills() {
         <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight">
           Technical Skills
         </h2>
-        <p className="mt-3 text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+        <motion.div
+          className="h-1 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full mx-auto mt-3"
+          initial={{ width: 0 }}
+          whileInView={{ width: "80px" }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        />
+        <p className="mt-4 text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
           Evaluated using industry-standard formal proficiency benchmarks:{" "}
           <span className="font-semibold text-amber-700">Foundational</span>,{" "}
           <span className="font-semibold text-blue-700">Proficient</span>, and{" "}
@@ -161,9 +174,12 @@ export default function Skills() {
       {/* Category Filter Pills */}
       <div className="flex flex-wrap justify-center gap-2 mb-10">
         {categories.map((cat) => (
-          <button
+          <motion.button
             key={cat}
             onClick={() => setActiveCategory(cat)}
+            whileHover={{ scale: 1.05, y: -1 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
               activeCategory === cat
                 ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
@@ -171,7 +187,7 @@ export default function Skills() {
             }`}
           >
             {cat}
-          </button>
+          </motion.button>
         ))}
       </div>
 
@@ -222,8 +238,8 @@ export default function Skills() {
 
                 {/* AI Special Tag */}
                 {skill.statusBadge && (
-                  <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                    <span className="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
                     {skill.statusBadge}
                   </div>
                 )}
@@ -254,21 +270,28 @@ export default function Skills() {
 
                 {/* 3 Discrete Progress Blocks */}
                 <div className="grid grid-cols-3 gap-1.5">
-                  <div
-                    className={`h-2 rounded-full transition-all duration-500 ${
-                      skill.tier >= 1 ? config.meterColor : "bg-gray-200"
-                    }`}
-                  />
-                  <div
-                    className={`h-2 rounded-full transition-all duration-500 ${
-                      skill.tier >= 2 ? config.meterColor : "bg-gray-200"
-                    }`}
-                  />
-                  <div
-                    className={`h-2 rounded-full transition-all duration-500 ${
-                      skill.tier >= 3 ? config.meterColor : "bg-gray-200"
-                    }`}
-                  />
+                  {[1, 2, 3].map((tierIndex) =>
+                    skill.tier >= tierIndex ? (
+                      <motion.div
+                        key={tierIndex}
+                        className={`h-2 rounded-full ${config.meterColor}`}
+                        style={{ transformOrigin: "left" }}
+                        initial={{ scaleX: 0 }}
+                        whileInView={{ scaleX: 1 }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: 0.6,
+                          delay: index * 0.08 + (tierIndex - 1) * 0.15,
+                          ease: "easeOut",
+                        }}
+                      />
+                    ) : (
+                      <div
+                        key={tierIndex}
+                        className="h-2 rounded-full bg-gray-200"
+                      />
+                    )
+                  )}
                 </div>
               </div>
             </motion.div>

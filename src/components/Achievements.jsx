@@ -54,6 +54,7 @@ function ScoreRing({ percent, size = 120, strokeWidth = 10, color, label, delay 
       className="flex flex-col items-center gap-2"
       initial={{ opacity: 0, scale: 0.8 }}
       whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.5, delay }}
     >
       <div className="relative" style={{ width: size, height: size }}>
@@ -79,6 +80,7 @@ function ScoreRing({ percent, size = 120, strokeWidth = 10, color, label, delay 
             strokeDasharray={circumference}
             initial={{ strokeDashoffset: circumference }}
             whileInView={{ strokeDashoffset: circumference - (percent / 100) * circumference }}
+            viewport={{ once: true }}
             transition={{ duration: 1.5, delay: delay + 0.3, ease: "easeOut" }}
           />
           <defs>
@@ -92,9 +94,10 @@ function ScoreRing({ percent, size = 120, strokeWidth = 10, color, label, delay 
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <motion.span
             className="text-2xl font-bold text-gray-800"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: delay + 0.8 }}
+            initial={{ opacity: 0, scale: 0.5 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: delay + 0.6 }}
           >
             {percent}%
           </motion.span>
@@ -115,6 +118,7 @@ function ScoreBar({ name, score, max, delay = 0 }) {
       className="space-y-1 w-full min-w-0"
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.4, delay }}
     >
       <div className="flex justify-between text-sm">
@@ -128,6 +132,7 @@ function ScoreBar({ name, score, max, delay = 0 }) {
           className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500"
           initial={{ width: 0 }}
           whileInView={{ width: `${percent}%` }}
+          viewport={{ once: true }}
           transition={{ duration: 1, delay: delay + 0.2, ease: "easeOut" }}
         />
       </div>
@@ -141,16 +146,27 @@ export default function Achievements() {
   return (
     <section id="achievements" className="scroll-mt-24 py-16 sm:py-20 px-4 max-w-7xl mx-auto w-full min-w-0 overflow-hidden">
       <motion.div
-        className="text-center mb-16"
+        className="text-center mb-12"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
-          Achievements & Test Scores
+        <span className="text-sm font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full inline-block mb-3 border border-blue-200">
+          Aptitude &amp; Metrics
+        </span>
+        <h2 className="text-4xl md:text-5xl font-black mb-2 text-gray-900 tracking-tight">
+          Achievements &amp; Test Scores
         </h2>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          Standardized assessments and competitive scores that validate my technical aptitude
+        <motion.div
+          className="h-1 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full mx-auto mt-3 mb-4"
+          initial={{ width: 0 }}
+          whileInView={{ width: "80px" }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        />
+        <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+          Standardized national-level assessments and competitive scores validating technical and analytical aptitude.
         </p>
       </motion.div>
 

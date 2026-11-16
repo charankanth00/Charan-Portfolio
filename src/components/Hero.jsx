@@ -1,8 +1,73 @@
 "use client";
 import { motion } from "framer-motion";
+import { useState, useEffect, useMemo } from "react";
 
 export default function Hero() {
-  // Stagger animation container
+  // ── Dynamic Multi-Role Typewriter Effect ──────────────────────────────────
+  const ROLES = useMemo(
+    () => [
+      "Software Engineer & AI-Native Developer",
+      "Core Java & OOP Architecture Specialist",
+      "Python & Computer Vision Developer",
+      "Full-Stack Next.js & React Engineer",
+    ],
+    []
+  );
+
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayed, setDisplayed] = useState(ROLES[0]);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentRole = ROLES[roleIndex];
+    let timer;
+
+    if (!isDeleting && displayed === currentRole) {
+      // Pause at full word for 2.2 seconds
+      timer = setTimeout(() => setIsDeleting(true), 2200);
+    } else if (isDeleting && displayed === "") {
+      // Switch to next role and start typing
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    } else {
+      // Typing or deleting speed
+      const speed = isDeleting ? 30 : 65;
+      timer = setTimeout(() => {
+        setDisplayed((prev) =>
+          isDeleting
+            ? currentRole.substring(0, prev.length - 1)
+            : currentRole.substring(0, prev.length + 1)
+        );
+      }, speed);
+    }
+
+    return () => clearTimeout(timer);
+  }, [displayed, isDeleting, roleIndex, ROLES]);
+
+  // ── Deterministic Ambient Particles (Eliminates SSR hydration mismatches) ──
+  const particles = useMemo(
+    () => [
+      { id: 1, x: 12, y: 18, size: 3, color: "#60a5fa", opacity: 0.45, duration: 9, driftX: 20, driftY: -25, delay: 0.2 },
+      { id: 2, x: 84, y: 15, size: 2.5, color: "#22d3ee", opacity: 0.5, duration: 11, driftX: -22, driftY: 20, delay: 0.6 },
+      { id: 3, x: 25, y: 72, size: 3.5, color: "#818cf8", opacity: 0.4, duration: 14, driftX: 28, driftY: -18, delay: 1.1 },
+      { id: 4, x: 78, y: 68, size: 2, color: "#60a5fa", opacity: 0.55, duration: 8, driftX: -18, driftY: -22, delay: 0.4 },
+      { id: 5, x: 8, y: 45, size: 2.8, color: "#22d3ee", opacity: 0.35, duration: 13, driftX: 25, driftY: 24, delay: 1.8 },
+      { id: 6, x: 92, y: 42, size: 3, color: "#818cf8", opacity: 0.5, duration: 10, driftX: -24, driftY: 18, delay: 0.9 },
+      { id: 7, x: 45, y: 12, size: 2.2, color: "#60a5fa", opacity: 0.4, duration: 12, driftX: 18, driftY: 22, delay: 2.1 },
+      { id: 8, x: 55, y: 88, size: 3.2, color: "#22d3ee", opacity: 0.48, duration: 15, driftX: -20, driftY: -20, delay: 1.4 },
+      { id: 9, x: 38, y: 35, size: 2, color: "#818cf8", opacity: 0.38, duration: 9, driftX: 16, driftY: -15, delay: 0.7 },
+      { id: 10, x: 68, y: 32, size: 3.5, color: "#60a5fa", opacity: 0.42, duration: 11, driftX: -15, driftY: 25, delay: 1.6 },
+      { id: 11, x: 18, y: 85, size: 2.6, color: "#22d3ee", opacity: 0.5, duration: 10, driftX: 22, driftY: -20, delay: 0.3 },
+      { id: 12, x: 88, y: 82, size: 3, color: "#818cf8", opacity: 0.45, duration: 13, driftX: -26, driftY: -16, delay: 1.9 },
+      { id: 13, x: 5, y: 22, size: 2.4, color: "#60a5fa", opacity: 0.35, duration: 16, driftX: 19, driftY: 19, delay: 2.4 },
+      { id: 14, x: 95, y: 28, size: 3.2, color: "#22d3ee", opacity: 0.4, duration: 12, driftX: -20, driftY: 22, delay: 0.5 },
+      { id: 15, x: 32, y: 92, size: 2.5, color: "#818cf8", opacity: 0.52, duration: 8, driftX: 24, driftY: -24, delay: 1.3 },
+      { id: 16, x: 62, y: 8, size: 2.8, color: "#60a5fa", opacity: 0.46, duration: 14, driftX: -18, driftY: 18, delay: 1.0 },
+    ],
+    []
+  );
+
+  // ── Stagger animation container ───────────────────────────────────────────
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
@@ -115,6 +180,33 @@ export default function Hero() {
               "radial-gradient(ellipse 70% 70% at 50% 50%, #000 50%, transparent 100%)",
           }}
         />
+
+        {/* ── Floating Particles ── */}
+        {particles.map((p) => (
+          <motion.div
+            key={p.id}
+            className="absolute rounded-full"
+            style={{
+              left: `${p.x}%`,
+              top: `${p.y}%`,
+              width: p.size,
+              height: p.size,
+              backgroundColor: p.color,
+              opacity: p.opacity,
+            }}
+            animate={{
+              x: [0, p.driftX, 0],
+              y: [0, p.driftY, 0],
+              opacity: [p.opacity, p.opacity * 0.4, p.opacity],
+            }}
+            transition={{
+              duration: p.duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: p.delay,
+            }}
+          />
+        ))}
       </div>
 
       {/* Main Content Container */}
@@ -124,19 +216,6 @@ export default function Hero() {
         initial="hidden"
         animate="show"
       >
-        {/* Availability Status Pill */}
-        <motion.div variants={itemVariants} className="mb-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/60 backdrop-blur-md shadow-lg shadow-black/20">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-            </span>
-            <span className="text-xs sm:text-sm font-medium text-slate-300">
-              Available for Software Engineering Roles & AI Projects
-            </span>
-          </div>
-        </motion.div>
-
         {/* Profile Picture with Formal Precision Frame */}
         <motion.div variants={avatarVariants} className="relative mb-8">
           {/* Ambient Soft Breathing Aura */}
@@ -209,8 +288,17 @@ export default function Hero() {
               Guru Charan Kanth
             </span>
           </h1>
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-medium text-slate-200 tracking-tight">
-            Software Engineer &amp; AI-Native Developer
+
+          {/* ── Typewriter subtitle ── */}
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-medium text-slate-200 tracking-tight min-h-[1.4em]">
+            <span>{displayed}</span>
+            <motion.span
+              animate={{ opacity: [1, 0, 1] }}
+              transition={{ duration: 0.75, repeat: Infinity, ease: "linear" }}
+              className="inline-block ml-1 text-blue-400 font-light"
+            >
+              |
+            </motion.span>
           </h2>
         </motion.div>
 
@@ -305,9 +393,10 @@ export default function Hero() {
         {/* Social / Direct Connect Bar */}
         <motion.div
           variants={itemVariants}
-          className="flex items-center justify-center gap-4 mt-8 text-slate-400"
+          className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8"
         >
-          <span className="text-xs uppercase tracking-wider text-slate-500 font-semibold mr-1">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs uppercase tracking-wider text-white font-bold shadow-md">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
             Connect:
           </span>
 
@@ -317,13 +406,16 @@ export default function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn Profile"
-            className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-blue-500/50 hover:bg-slate-800 !text-slate-300 hover:!text-white transition-all duration-200"
-            whileHover={{ y: -2, scale: 1.1 }}
+            className="group inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-blue-950/80 border-2 border-blue-400/90 text-blue-100 hover:bg-blue-600 hover:border-blue-300 hover:text-white shadow-lg shadow-blue-500/30 hover:shadow-blue-500/60 transition-all duration-200"
+            whileHover={{ y: -3, scale: 1.06 }}
             whileTap={{ scale: 0.95 }}
           >
-            <svg className="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-current text-blue-300 group-hover:text-white transition-colors" viewBox="0 0 24 24">
               <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
             </svg>
+            <span className="text-xs sm:text-sm font-bold text-blue-100 group-hover:text-white transition-colors">
+              LinkedIn
+            </span>
           </motion.a>
 
           {/* GitHub */}
@@ -332,33 +424,36 @@ export default function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Profile"
-            className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-purple-500/50 hover:bg-slate-800 !text-slate-300 hover:!text-white transition-all duration-200"
-            whileHover={{ y: -2, scale: 1.1 }}
+            className="group inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-purple-950/80 border-2 border-purple-400/90 text-purple-100 hover:bg-purple-600 hover:border-purple-300 hover:text-white shadow-lg shadow-purple-500/30 hover:shadow-purple-500/60 transition-all duration-200"
+            whileHover={{ y: -3, scale: 1.06 }}
             whileTap={{ scale: 0.95 }}
           >
-            <svg className="w-4 h-4 fill-currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 fill-current text-purple-300 group-hover:text-white transition-colors" viewBox="0 0 24 24">
               <path
                 fillRule="evenodd"
                 clipRule="evenodd"
                 d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
               />
             </svg>
+            <span className="text-xs sm:text-sm font-bold text-purple-100 group-hover:text-white transition-colors">
+              GitHub
+            </span>
           </motion.a>
 
           {/* Email */}
           <motion.a
             href="mailto:charanbandaru869@gmail.com"
             aria-label="Direct Email"
-            className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 hover:bg-slate-800 !text-slate-300 hover:!text-white transition-all duration-200"
-            whileHover={{ y: -2, scale: 1.1 }}
+            className="group inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-emerald-950/80 border-2 border-emerald-400/90 text-emerald-100 hover:bg-emerald-600 hover:border-emerald-300 hover:text-white shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/60 transition-all duration-200"
+            whileHover={{ y: -3, scale: 1.06 }}
             whileTap={{ scale: 0.95 }}
           >
             <svg
-              className="w-4 h-4"
+              className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-emerald-300 group-hover:text-white transition-colors"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
-              strokeWidth={2}
+              strokeWidth={2.2}
             >
               <path
                 strokeLinecap="round"
@@ -366,6 +461,9 @@ export default function Hero() {
                 d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
               />
             </svg>
+            <span className="text-xs sm:text-sm font-bold text-emerald-100 group-hover:text-white transition-colors">
+              Email
+            </span>
           </motion.a>
         </motion.div>
 

@@ -109,11 +109,22 @@ export default function Contact() {
         className="text-center mb-12 sm:mb-16"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
-          Let's Connect
+        <span className="text-sm font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full inline-block mb-3 border border-blue-200">
+          Get in Touch
+        </span>
+        <h2 className="text-4xl md:text-5xl font-black mb-2 text-gray-900 tracking-tight gradient-text-animate">
+          Let&apos;s Connect
         </h2>
+        <motion.div
+          className="h-1 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full mx-auto mt-3 mb-4"
+          initial={{ width: 0 }}
+          whileInView={{ width: "80px" }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        />
         <p className="text-gray-600 max-w-2xl mx-auto text-base md:text-lg">
           Whether you have an opportunity, a project proposal, or just want to chat about tech and AI, feel free to reach out!
         </p>
@@ -125,6 +136,7 @@ export default function Contact() {
           className="space-y-6 w-full min-w-0"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
           <div>
@@ -306,7 +318,7 @@ export default function Contact() {
                     onChange={handleInputChange}
                     onFocus={() => setFocusedField("name")}
                     onBlur={() => setFocusedField(null)}
-                    className="w-full px-4 py-3 bg-gray-50/70 border border-gray-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 text-sm placeholder-gray-400 outline-none"
+                    className="w-full px-4 py-3 bg-gray-50/70 border border-gray-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 text-base placeholder-gray-400 outline-none touch-manipulation"
                     required
                     placeholder="Charan Kanth"
                   />
@@ -324,7 +336,7 @@ export default function Contact() {
                     onChange={handleInputChange}
                     onFocus={() => setFocusedField("email")}
                     onBlur={() => setFocusedField(null)}
-                    className="w-full px-4 py-3 bg-gray-50/70 border border-gray-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 text-sm placeholder-gray-400 outline-none"
+                    className="w-full px-4 py-3 bg-gray-50/70 border border-gray-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 text-base placeholder-gray-400 outline-none touch-manipulation"
                     required
                     placeholder="you@domain.com"
                   />
@@ -342,7 +354,7 @@ export default function Contact() {
                     onFocus={() => setFocusedField("message")}
                     onBlur={() => setFocusedField(null)}
                     rows={4}
-                    className="w-full px-4 py-3 bg-gray-50/70 border border-gray-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 text-sm placeholder-gray-400 outline-none resize-none"
+                    className="w-full px-4 py-3 bg-gray-50/70 border border-gray-300 rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 text-base placeholder-gray-400 outline-none resize-none touch-manipulation"
                     required
                     placeholder="Hello Charan, I'd like to talk about an opportunity..."
                   />
@@ -353,9 +365,9 @@ export default function Contact() {
                   type="submit"
                   disabled={isSubmitting}
                   style={{ color: "#ffffff" }}
-                  className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 !text-white py-3.5 px-6 rounded-xl font-semibold shadow-md shadow-blue-500/25 hover:shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
+                  className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 !text-white py-3.5 px-6 rounded-xl font-semibold shadow-md shadow-blue-500/25 hover:shadow-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer touch-manipulation flex items-center justify-center gap-2"
                   whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.99 }}
+                  whileTap={{ scale: 0.98 }}
                 >
                   <AnimatePresence mode="wait">
                     {isSubmitting ? (

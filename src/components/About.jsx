@@ -23,11 +23,11 @@ export default function About() {
     { name: "Linux", level: "Proficient", tier: 2, icon: "🐧", category: "Systems & CLI" },
     {
       name: "AI-Native Developer",
-      level: "Proficient",
-      tier: 2,
+      level: "In Progress",
+      tier: 1,
       icon: "🤖",
       category: "AI & Modern Dev",
-      status: "Completed Specialization",
+      status: "Currently Learning",
     },
   ];
 
@@ -47,6 +47,11 @@ export default function About() {
       meterClass: "bg-emerald-600",
       label: "Advanced (3/3)",
     },
+    "In Progress": {
+      badgeClass: "bg-amber-100 text-amber-800 border-amber-300",
+      meterClass: "bg-amber-500",
+      label: "In Progress (Learning)",
+    },
   };
 
   const tabContent = {
@@ -61,7 +66,7 @@ export default function About() {
           <strong className="text-blue-600">Core Java</strong>,{" "}
           <strong className="text-blue-600">Python</strong>,{" "}
           <strong className="text-blue-600">SQL</strong>, and{" "}
-          <strong className="text-blue-600">Cloud Infrastructure (AWS)</strong>. I also have foundational roots in <strong className="text-gray-800">C</strong> and a completed specialization as an{" "}
+          <strong className="text-blue-600">Cloud Infrastructure (AWS)</strong>. I also have foundational roots in <strong className="text-gray-800">C</strong> and am actively learning and upskilling as an{" "}
           <strong className="text-indigo-600">AI-Native Developer</strong>.
         </p>
         <p className="text-base leading-relaxed text-gray-600">
@@ -71,7 +76,7 @@ export default function About() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 w-full min-w-0">
           <motion.div
             className="p-6 bg-gradient-to-br from-blue-50 to-indigo-50/50 border border-blue-100 rounded-2xl"
-            whileHover={{ scale: 1.02 }}
+            whileHover={{ scale: 1.03, boxShadow: "0 8px 30px rgba(99,102,241,0.15)" }}
           >
             <h4 className="font-bold text-blue-700 mb-2 flex items-center gap-2">
               <span>🎯</span> Current Focus
@@ -83,7 +88,7 @@ export default function About() {
 
           <motion.div
             className="p-6 bg-gradient-to-br from-emerald-50 to-teal-50/50 border border-emerald-100 rounded-2xl"
-            whileHover={{ scale: 1.02 }}
+            whileHover={{ scale: 1.03, boxShadow: "0 8px 30px rgba(99,102,241,0.15)" }}
           >
             <h4 className="font-bold text-emerald-700 mb-2 flex items-center gap-2">
               <span>📈</span> Career Objective
@@ -149,8 +154,15 @@ export default function About() {
 
                 {skill.status && (
                   <div className="mb-2">
-                    <span className="text-[11px] font-medium text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md inline-block">
-                      ✓ {skill.status}
+                    <span
+                      className={`text-[11px] font-medium px-2 py-0.5 rounded-md inline-block ${
+                        skill.status.toLowerCase().includes("learning")
+                          ? "text-amber-800 bg-amber-100 border border-amber-200"
+                          : "text-emerald-700 bg-emerald-100"
+                      }`}
+                    >
+                      {skill.status.toLowerCase().includes("learning") ? "⚡ " : "✓ "}
+                      {skill.status}
                     </span>
                   </div>
                 )}
@@ -195,9 +207,9 @@ export default function About() {
         <div className="relative pl-2">
           {[
             {
-              year: "2024",
+              year: "2024 - Present",
               title: "AI-Native Developer & Cloud Upskilling",
-              event: "Completed AI-Native Developer specialization, working with LLMs, agentic developer workflows, and AWS/Linux environments.",
+              event: "Currently learning and pursuing AI-Native Developer specialization, working with LLMs, agentic developer workflows, and AWS/Linux environments.",
               icon: "🤖",
             },
             {
@@ -298,6 +310,13 @@ export default function About() {
         <h2 className="text-4xl md:text-5xl font-black text-gray-900 tracking-tight">
           About Me
         </h2>
+        <motion.div
+          className="h-1 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full mx-auto mt-3"
+          initial={{ width: 0 }}
+          whileInView={{ width: "80px" }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+        />
       </motion.div>
 
       {/* Interactive Tabs */}
@@ -307,7 +326,7 @@ export default function About() {
             <motion.button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
+              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 cursor-pointer touch-manipulation select-none ${
                 activeTab === tab.id
                   ? "bg-blue-600 text-white shadow-lg shadow-blue-500/25"
                   : "bg-white text-gray-700 border border-gray-200 hover:bg-gray-100"

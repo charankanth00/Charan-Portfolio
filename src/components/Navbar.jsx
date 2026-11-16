@@ -93,23 +93,23 @@ export default function Navbar() {
 					Charan
 				</a>
 
-				{/* Desktop navigation */}
-				<ul className="hidden md:flex gap-8 text-base font-medium bg-white/20 backdrop-blur-sm rounded-full px-6 py-2 border border-white/30">
+				{/* Desktop navigation - fully responsive from compact laptops to 4K monitors */}
+				<ul className="hidden md:flex items-center gap-1.5 lg:gap-3 xl:gap-5 text-xs lg:text-sm xl:text-base font-medium bg-white/60 backdrop-blur-md rounded-full px-3 py-1.5 lg:px-5 lg:py-2 border border-gray-200/60 shadow-sm">
 					{sections.map((section) => (
 						<li key={section.id}>
 							<a
 								href={`#${section.id}`}
 								onClick={(e) => scrollToSection(e, section.id)}
-								className={`relative px-3 py-2 rounded-full transition-all duration-300 hover:bg-white/20 hover:scale-105 cursor-pointer touch-manipulation ${
+								className={`relative px-2.5 py-1.5 lg:px-3 lg:py-2 rounded-full transition-all duration-200 hover:scale-105 cursor-pointer touch-manipulation block whitespace-nowrap ${
 									active === section.id
-										? "text-blue-600 font-bold bg-white/30 shadow-md"
-										: "text-gray-700 hover:text-blue-600"
+										? "text-blue-600 font-bold bg-blue-50/80 shadow-sm"
+										: "text-gray-700 hover:text-blue-600 hover:bg-gray-100/60"
 								}`}
 							>
 								{section.label}
 								{active === section.id && (
 									<motion.div
-										className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full"
+										className="absolute bottom-0 left-2 right-2 h-0.5 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full"
 										layoutId="activeTab"
 										transition={{ type: "spring", stiffness: 380, damping: 30 }}
 									/>

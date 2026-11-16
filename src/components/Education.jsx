@@ -61,15 +61,31 @@ export default function Education() {
 	const [expandedCard, setExpandedCard] = useState(null);
 
 	return (
-		<section id="education" className="scroll-mt-24 py-16 px-4 max-w-6xl mx-auto w-full min-w-0 overflow-hidden">
-			<motion.h2
-				className="text-4xl md:text-5xl font-bold mb-16 text-center"
+		<section id="education" className="scroll-mt-24 py-16 sm:py-20 px-4 max-w-6xl mx-auto w-full min-w-0 overflow-hidden">
+			<motion.div
+				className="text-center mb-12 sm:mb-16"
 				initial={{ opacity: 0, y: 20 }}
 				whileInView={{ opacity: 1, y: 0 }}
+				viewport={{ once: true }}
 				transition={{ duration: 0.6 }}
 			>
-				Education
-			</motion.h2>
+				<span className="text-sm font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 px-4 py-1.5 rounded-full inline-block mb-3 border border-blue-200">
+					Academic Background
+				</span>
+				<h2 className="text-4xl md:text-5xl font-black mb-2 text-gray-900 tracking-tight">
+					Formal Education
+				</h2>
+				<motion.div
+					className="h-1 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full mx-auto mt-3 mb-4"
+					initial={{ width: 0 }}
+					whileInView={{ width: "80px" }}
+					viewport={{ once: true }}
+					transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+				/>
+				<p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+					Comprehensive academic progression building strong foundations in Computer Science, Mathematics, and Engineering.
+				</p>
+			</motion.div>
 
 			{/* Timeline container */}
 			<div className="relative">
@@ -87,13 +103,14 @@ export default function Education() {
 							onHoverEnd={() => setHoveredIndex(null)}
 							initial={{ opacity: 0, y: 30 }}
 							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true }}
 							transition={{ duration: 0.6, delay: index * 0.15 }}
 						>
 							{/* Timeline dot */}
 							<motion.div
 								className="absolute left-6 sm:left-8 md:left-1/2 transform -translate-x-1/2 w-6 h-6 bg-white border-4 border-blue-500 rounded-full shadow-lg z-10"
 								animate={{
-									scale: hoveredIndex === index ? 1.5 : 1,
+									scale: hoveredIndex === index ? 1.4 : 1,
 									borderColor:
 										hoveredIndex === index ? "#6366f1" : "#3b82f6",
 									boxShadow:
@@ -110,23 +127,12 @@ export default function Education() {
 									index % 2 === 0 ? "md:mr-8 md:ml-0" : "md:ml-8"
 								} md:w-5/12 flex-1 md:flex-initial min-w-0`}
 								animate={{
-									scale:
-										hoveredIndex === index
-											? 1.05
-											: hoveredIndex !== null
-											? 0.95
-											: 1,
-									opacity:
-										hoveredIndex === index
-											? 1
-											: hoveredIndex !== null
-											? 0.7
-											: 1,
+									scale: hoveredIndex === index ? 1.02 : 1,
 								}}
 								transition={{ duration: 0.3 }}
 							>
 								<motion.div
-									className="relative overflow-hidden rounded-2xl bg-white shadow-lg border border-gray-100 cursor-pointer"
+									className="relative overflow-hidden rounded-2xl bg-white shadow-lg border border-gray-100 cursor-pointer touch-manipulation"
 									onClick={() =>
 										setExpandedCard(
 											expandedCard === index ? null : index
@@ -135,7 +141,7 @@ export default function Education() {
 									whileHover={{
 										boxShadow:
 											"0 25px 50px -12px rgba(99, 102, 241, 0.25)",
-										rotateY: index % 2 === 0 ? 2 : -2,
+										y: -2,
 									}}
 									transition={{ duration: 0.3 }}
 								>
