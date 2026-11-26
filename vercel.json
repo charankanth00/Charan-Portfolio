@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/todo",
+      "destination": "https://charankanth00.github.io/todo/"
+    },
+    {
+      "source": "/todo/:path*",
+      "destination": "https://charankanth00.github.io/todo/:path*"
+    }
+  ]
+}
